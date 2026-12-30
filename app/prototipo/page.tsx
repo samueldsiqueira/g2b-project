@@ -3,6 +3,11 @@ import Hero from '@/components/lp/Hero';
 import QuemE from '@/components/lp/QuemE';
 import Trajetoria from '@/components/lp/Trajetoria';
 import Visao from '@/components/lp/Visao';
+import SobreG2B from '@/components/lp/SobreG2B';
+import { Oficinas, Solucoes, Palestras } from '@/components/lp/Oferta';
+import Bastidores from '@/components/lp/Bastidores';
+import Depoimentos from '@/components/lp/Depoimentos';
+import Conteudos from '@/components/lp/Conteudos';
 
 // Sections follow spec section 6, in Gisele's order.
 export default function PrototipoPage() {
@@ -14,6 +19,13 @@ export default function PrototipoPage() {
 				<QuemE />
 				<Trajetoria />
 				<Visao />
+				<SobreG2B />
+				<Oficinas />
+				<Solucoes />
+				<Palestras />
+				<Bastidores />
+				<Depoimentos />
+				<Conteudos />
 			</main>
 		</>
 	);

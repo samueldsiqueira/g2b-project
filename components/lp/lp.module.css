@@ -38,6 +38,8 @@
 .secEscura {
 	--fg2: rgba(255, 255, 255, 0.8);
 	--linha: rgba(203, 184, 247, 0.24);
+	--cartao: #341c62;
+	--destaque: var(--lilas);
 	background: var(--noite);
 	color: #fff;
 }
@@ -49,6 +51,8 @@
 .secClara {
 	--fg2: var(--muted);
 	--linha: var(--hair);
+	--cartao: #fff;
+	--destaque: var(--violeta);
 	background: var(--papel);
 	color: var(--noite);
 }
@@ -213,6 +217,255 @@
 	margin-top: 40px;
 }
 
+/* ---------- cards: oficinas, soluções, palestras, conteúdos ---------- */
+.cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+	gap: 20px;
+	margin-top: 48px;
+}
+
+.card {
+	display: flex;
+	flex-direction: column;
+	padding: 28px;
+	border: 1px solid var(--linha);
+	border-radius: 8px;
+	background: var(--cartao);
+	color: inherit;
+	text-decoration: none;
+}
+
+.card h3 {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+.card p {
+	margin: 12px 0 0;
+	color: var(--fg2);
+}
+
+.card .cardMeta {
+	margin-top: 6px;
+	color: var(--destaque);
+	font-size: 14px;
+	font-weight: 500;
+}
+
+/* "Indicada para" lines up at the bottom of every card in a row */
+.card .cardPara {
+	margin-top: auto;
+	padding-top: 20px;
+	font-size: 14px;
+}
+
+.cardPara b {
+	color: var(--noite);
+	font-weight: 500;
+}
+
+.cardLink:hover {
+	border-color: var(--lilas);
+}
+
+.canal {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	color: var(--destaque);
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.canal svg {
+	width: 20px;
+	height: 20px;
+}
+
+.cardTit {
+	margin-top: 20px;
+	font-size: 24px;
+	font-weight: 300;
+	line-height: 1.2;
+}
+
+.cardTxt {
+	margin-top: 8px;
+	color: var(--fg2);
+}
+
+/* ---------- Sobre a G2B ---------- */
+.sobreFrase {
+	max-width: 16em;
+	margin: 32px 0 0;
+	text-wrap: balance;
+	font-size: 36px;
+	font-style: italic;
+	font-weight: 300;
+	line-height: 1.3;
+}
+
+.sobreTexto {
+	max-width: 40em;
+	margin: 32px 0 0;
+	color: var(--fg2);
+}
+
+.metodoTit {
+	margin: 72px 0 0;
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+/* three phases, each starting on a month line of the schedule grid */
+.passos {
+	display: grid;
+	grid-template-columns: repeat(3, calc(var(--wk) * 8));
+	margin-top: 32px;
+	counter-reset: passo;
+}
+
+.passos li {
+	position: relative;
+	padding: 56px var(--wk) 0 0;
+	counter-increment: passo;
+}
+
+.passos li::before {
+	content: counter(passo);
+	position: absolute;
+	top: 0;
+	left: -18px;
+	display: grid;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	border: 1px solid rgba(203, 184, 247, 0.55);
+	border-radius: 50%;
+	background: var(--noite);
+	color: var(--lilas);
+	font-size: 14px;
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+}
+
+.passos h4 {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 600;
+}
+
+.passos p {
+	max-width: 22em;
+	margin: 8px 0 0;
+	color: var(--fg2);
+}
+
+/* ---------- Bastidores ---------- */
+/* minmax(0, 1fr): with aspect-ratio, a tall card would otherwise widen its column past the screen */
+.vagas {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 20px;
+	margin-top: 48px;
+}
+
+.vaga {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	aspect-ratio: 4 / 5;
+	padding: 20px;
+	border: 1px dashed rgba(203, 184, 247, 0.45);
+	border-radius: 8px;
+	background: var(--cartao);
+	text-align: center;
+}
+
+.vaga strong {
+	font-size: 18px;
+	font-weight: 500;
+}
+
+.vaga span:not(:last-child) {
+	color: var(--lilas);
+	font-size: 14px;
+}
+
+.vaga .exemplo {
+	margin: 6px 0 0;
+}
+
+/* ---------- Depoimentos ---------- */
+.depos {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 40px var(--wk);
+	margin-top: 48px;
+}
+
+.depos blockquote {
+	margin: 0;
+	font-size: 24px;
+	font-style: italic;
+	font-weight: 300;
+	line-height: 1.4;
+}
+
+.depos blockquote p {
+	margin: 0;
+}
+
+/* flex so a wrapped tag starts flush with the author, not indented by its margin */
+.depos figcaption {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 6px;
+	margin-top: 16px;
+	color: var(--muted);
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.depos figcaption .exemplo {
+	margin: 0;
+}
+
+.experiencia {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 12px 40px;
+	margin-top: 72px;
+	padding-top: 32px;
+	border-top: 1px solid var(--hair);
+}
+
+.experiencia p {
+	margin: 0;
+	color: var(--muted);
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.experiencia ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 40px;
+}
+
+.experiencia li {
+	font-size: 24px;
+	font-weight: 300;
+}
+
 /* the quote starts where the timeline's axis starts */
 @media (min-width: 1024px) {
 	.visaoIn {
@@ -241,6 +494,37 @@
 
 	.citacao {
 		font-size: 24px;
+	}
+
+	.sobreFrase {
+		font-size: 24px;
+	}
+
+	.passos {
+		grid-template-columns: 1fr;
+		gap: 32px;
+	}
+
+	.passos li {
+		padding: 0 0 0 56px;
+	}
+
+	.passos li::before {
+		left: 0;
+	}
+
+	.vagas {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	/* a wrapped label makes the card taller, and a ratio would turn that height back into width */
+	.vaga {
+		aspect-ratio: auto;
+		min-height: 200px;
+	}
+
+	.depos {
+		grid-template-columns: 1fr;
 	}
 }
 
