@@ -40,6 +40,7 @@
 	--linha: rgba(203, 184, 247, 0.24);
 	--cartao: #341c62;
 	--destaque: var(--lilas);
+	--anel: #fff;
 	background: var(--noite);
 	color: #fff;
 }
@@ -53,6 +54,7 @@
 	--linha: var(--hair);
 	--cartao: #fff;
 	--destaque: var(--violeta);
+	--anel: var(--noite);
 	background: var(--papel);
 	color: var(--noite);
 }
@@ -80,56 +82,85 @@
 		var(--wk) 100%;
 }
 
-/* Section milestones: the hero's milestone (white ring, yellow eye) on a night chip, sitting on each
-   section's top edge at the content's left margin, like milestones on the schedule. With scroll-driven
-   animation support it arrives large and faint and shrinks into place as the section rises. */
+/* Ornaments: the hero's milestone (a ring around a yellow eye) scattered over the sections, in empty
+   spots: the bands the section padding leaves above and below the content, or beside short text.
+   --x and --y place its centre in the section, --s sizes it. With scroll-driven animation support the
+   ring closes in on the eye, which keeps its size, as the ornament rises from the bottom of the screen.
+   The chart section stays clean. */
 .trilho {
-	overflow-x: clip;
+	/* middle of the empty band that .secPad leaves above and below the content */
+	--faixa: clamp(36px, 4.5vw, 64px);
 }
 
-.trilho > section + section {
+.trilho > section:not(:first-child, [id='trajetoria']) {
 	position: relative;
+	isolation: isolate;
+	overflow: clip;
 }
 
-.trilho > section + section::after {
+.trilho > section:not(:first-child, [id='trajetoria'])::after {
 	content: '';
 	position: absolute;
-	top: 0;
-	left: max(var(--pad), calc((100% - 1296px) / 2));
-	z-index: 1;
+	left: var(--x);
+	top: var(--y);
+	z-index: -1;
 	box-sizing: border-box;
-	width: 22px;
-	height: 22px;
-	border: 3px solid #fff;
+	width: 0.6em;
+	height: 0.6em;
+	border: 0.1em solid var(--anel);
 	border-radius: 50%;
-	background: radial-gradient(circle, var(--amarelo) 0 4px, var(--noite) 4.5px);
-	box-shadow: 0 0 0 3px var(--noite);
+	background: radial-gradient(circle, var(--amarelo) 0 0.11em, transparent calc(0.11em + 0.5px));
+	font-size: var(--s);
 	transform: translate(-50%, -50%);
 	pointer-events: none;
 }
 
+.trilho > [id='quem-e-gisele'] { --x: 62%; --y: var(--faixa); --s: 40px; }
+.trilho > .visao { --x: 88%; --y: 50%; --s: 64px; }
+.trilho > [id='sobre-g2b'] { --x: 76%; --y: 32%; --s: 48px; }
+.trilho > [id='oficinas'] { --x: 16%; --y: calc(100% - var(--faixa)); --s: 32px; }
+.trilho > [id='solucoes'] { --x: 62%; --y: var(--faixa); --s: 40px; }
+.trilho > [id='palestras-mentoria'] { --x: 86%; --y: calc(100% - var(--faixa)); --s: 56px; }
+.trilho > [id='bastidores'] { --x: 70%; --y: 22%; --s: 36px; }
+.trilho > [id='depoimentos'] { --x: 56%; --y: calc(100% - var(--faixa)); --s: 44px; }
+.trilho > [id='conteudos'] { --x: 88%; --y: var(--faixa); --s: 32px; }
+.trilho > [id='diagnostico'] { --x: 18%; --y: 84%; --s: 60px; }
+.trilho > [id='faq'] { --x: 24%; --y: 70%; --s: 44px; }
+
+/* below 1024px the form and the FAQ go to one column and the text runs wider, so the ornaments
+   that sat beside text move into the bands */
+@media (max-width: 1023px) {
+	.trilho > .visao { --x: 20%; --y: calc(100% - clamp(32px, 4vw, 56px)); --s: 44px; }
+	.trilho > [id='sobre-g2b'] { --x: 84%; --y: var(--faixa); --s: 40px; }
+	.trilho > [id='bastidores'] { --x: 46%; --y: var(--faixa); }
+	.trilho > [id='diagnostico'] { --x: 24%; --y: calc(100% - var(--faixa)); --s: 44px; }
+	.trilho > [id='faq'] { --x: 70%; --y: calc(100% - var(--faixa)); --s: 40px; }
+}
+
 @supports (animation-timeline: view()) {
 	@media (prefers-reduced-motion: no-preference) {
-		.trilho > section + section {
+		.trilho > section:not(:first-child, [id='trajetoria']) {
 			view-timeline: --secao block;
 		}
 
-		.trilho > section + section::after {
-			animation: pousa linear both;
+		/* entry-crossing percentages are of the section's height, like top, so the ring starts closing
+		   when the ornament itself reaches the bottom of the screen and is shut 45vh higher */
+		.trilho > section:not(:first-child, [id='trajetoria'])::after {
+			animation: fecha linear both;
 			animation-timeline: --secao;
-			animation-range: cover 0% cover 55vh;
+			animation-range: entry-crossing var(--y) entry-crossing calc(var(--y) + 45vh);
 		}
 	}
 }
 
-@keyframes pousa {
+@keyframes fecha {
 	from {
-		transform: translate(-50%, -50%) scale(5);
-		opacity: 0.25;
+		width: 5em;
+		height: 5em;
+		border-color: transparent;
 	}
-	to {
-		transform: translate(-50%, -50%) scale(1);
-		opacity: 1;
+	40% {
+		border-color: var(--anel);
 	}
 }
 
