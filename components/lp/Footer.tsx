@@ -4,7 +4,7 @@ import Exemplo from './Exemplo';
 import Logo from './Logo';
 import lp from './lp.module.css';
 
-const redes = [
+export const redes = [
 	{ nome: 'Instagram', href: links.instagram, Icone: FaInstagram },
 	{ nome: 'LinkedIn', href: links.linkedin, Icone: FaLinkedinIn },
 	{ nome: 'YouTube', href: links.youtube, Icone: FaYoutube },

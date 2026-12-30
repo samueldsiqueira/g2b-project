@@ -1,70 +1,73 @@
-'use client';
-
-import { FaInstagram, FaLinkedin, FaYoutube, FaTelegram, FaEnvelope, FaWhatsapp } from 'react-icons/fa';
-import { motion } from 'framer-motion';
 import Image from 'next/image';
+import { Poppins } from 'next/font/google';
+import { FaEnvelope } from 'react-icons/fa';
+import { redes } from '@/components/lp/Footer';
+import Logo from '@/components/lp/Logo';
+import lp from '@/components/lp/lp.module.css';
+import { links, rodape } from '@/lib/lp/content';
+import s from './inicio.module.css';
 
-const socialLinks = [
-	{ icon: FaInstagram, url: 'https://www.instagram.com/g2b_gestaodeprojetos/', label: 'Instagram' },
-	{ icon: FaLinkedin, url: 'https://www.linkedin.com/in/gisele-blak-bernat/', label: 'LinkedIn' },
-	{ icon: FaYoutube, url: 'https://www.youtube.com/@g2b425', label: 'YouTube' },
-	{ icon: FaTelegram, url: 'http://t.me/g2b_gestaodeprojetos', label: 'Telegram' },
-	{ icon: FaEnvelope, url: 'mailto:contato@g2b.com.br', label: 'Email' },
-	{ icon: FaWhatsapp, url: 'https://wa.me/5521999999999', label: 'WhatsApp' },
-];
+const poppins = Poppins({ weight: ['300', '400', '500', '600'], subsets: ['latin'], display: 'swap' });
 
-export default function ConstructionPage() {
+// Holding page until the new site ships, in the landing page's look. Behind the headline runs the
+// new site's own schedule: three done tasks whose arrows lead into the "em andamento" bar, a "hoje"
+// line that marks how far that bar has got, and the launch milestone at its end.
+export default function Inicio() {
 	return (
-		<div className='min-h-screen bg-gradient-to-br from-g2b-purple to-g2b-red flex flex-col items-center justify-center text-white p-4'>
-			<motion.div
-				initial={{ opacity: 0, y: -50 }}
-				animate={{ opacity: 1, y: 0 }}
-				transition={{ duration: 0.8, ease: 'easeOut' }}
-				className='text-center mb-8'
-			>
-				<motion.div
-					animate={{ scale: [1, 1.05, 1] }}
-					transition={{ repeat: Infinity, duration: 1.5, ease: 'easeInOut' }}
-					className='w-48 h-48 bg-white rounded-full flex items-center justify-center mx-auto mb-6'
-				>
-					<Image src='/images/logo_g2b.png' alt='G2B Logo' width={128} height={128} />
-				</motion.div>
-				<h1 className='text-4xl font-bold mb-4 text-g2b-yellow'>Treinamento Executivo & Assessoria Empresarial</h1>
-				{/* <p className='text-xl text-gray-200 mb-8'>Treinamento Executivo & Assessoria Empresarial</p> */}
-			</motion.div>
-
-			<motion.div
-				initial={{ opacity: 0, y: 50 }}
-				animate={{ opacity: 1, y: 0 }}
-				transition={{ duration: 0.8, delay: 1, ease: 'easeOut' }}
-				className='text-center'
-			>
-				<h2 className='text-2xl font-semibold mb-4 text-g2b-yellow'>
-					Enquanto o site não fica pronto, siga-nos nas redes sociais e canais!
-				</h2>
-				<div className='flex justify-center gap-6'>
-					{socialLinks.map((social, index) => {
-						const Icon = social.icon;
-						return (
-							<motion.a
-								key={social.label}
-								href={social.url}
-								target='_blank'
-								rel='noopener noreferrer'
-								className='text-g2b-yellow hover:text-white transition-all duration-300'
-								aria-label={social.label}
-								title={social.label}
-								whileHover={{ scale: 1.2, rotate: 5 }}
-								initial={{ opacity: 0, y: 20 }}
-								animate={{ opacity: 1, y: 0 }}
-								transition={{ duration: 0.5, delay: 1.2 + index * 0.1 }}
-							>
-								<Icon size={40} />
-							</motion.a>
-						);
-					})}
+		<div className={`${poppins.className} ${lp.root} ${lp.secEscura}`}>
+			<main className={`${lp.container} ${lp.grade} ${s.palco}`}>
+				<Logo variante="escuro" className={s.logo} />
+				<div className={s.texto}>
+					<div className={s.titulo}>
+						<div className={s.plano} aria-hidden="true">
+							<span className={`${s.tarefa} ${s.t1}`} />
+							<span className={`${s.seta} ${s.s1}`} />
+							<span className={`${s.tarefa} ${s.t2}`} />
+							<span className={`${s.seta} ${s.s2}`} />
+							<span className={`${s.tarefa} ${s.t3}`} />
+							<span className={`${s.seta} ${s.s3}`} />
+							<span className={s.hoje} />
+						</div>
+						<h1 className={s.h1}>
+							<span className={s.gut}>Novo site</span>{' '}
+							<span className={s.barra}>
+								<span>em andamento</span>
+							</span>
+							<span className={s.marco} aria-hidden="true" />
+						</h1>
+					</div>
+					<p className={s.sub}>
+						Treinamento executivo e consultoria em gestão de projetos, com a Dra. Gisele Blak Bernat. Enquanto o
+						site novo não fica pronto, fale com a G2B por e-mail ou acompanhe nas redes.
+					</p>
+					<div className={s.contato}>
+						<a className={`${lp.pill} ${s.email}`} href={`mailto:${links.email}`}>
+							<FaEnvelope aria-hidden="true" />
+							{links.email}
+						</a>
+						<ul className={lp.rodapeLinks}>
+							{redes.map(({ nome, href, Icone }) => (
+								<li key={nome}>
+									<a href={href} target="_blank" rel="noopener noreferrer">
+										<Icone aria-hidden="true" />
+										{nome}
+									</a>
+								</li>
+							))}
+						</ul>
+					</div>
 				</div>
-			</motion.div>
+				<p className={s.nota}>{rodape}</p>
+				<Image
+					className={s.foto}
+					src="/prototipo/gisele-topo.png"
+					alt="Gisele Blak Bernat, de braços cruzados"
+					width={1060}
+					height={1600}
+					sizes="(min-width: 900px) 36vw, 70vw"
+					priority
+				/>
+			</main>
 		</div>
 	);
 }
