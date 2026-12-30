@@ -8,6 +8,9 @@ import { Oficinas, Solucoes, Palestras } from '@/components/lp/Oferta';
 import Bastidores from '@/components/lp/Bastidores';
 import Depoimentos from '@/components/lp/Depoimentos';
 import Conteudos from '@/components/lp/Conteudos';
+import Diagnostico from '@/components/lp/Diagnostico';
+import Faq from '@/components/lp/Faq';
+import Footer from '@/components/lp/Footer';
 
 // Sections follow spec section 6, in Gisele's order.
 export default function PrototipoPage() {
@@ -26,7 +29,10 @@ export default function PrototipoPage() {
 				<Bastidores />
 				<Depoimentos />
 				<Conteudos />
+				<Diagnostico />
+				<Faq />
 			</main>
+			<Footer />
 		</>
 	);
 }

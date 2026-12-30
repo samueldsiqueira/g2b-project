@@ -466,10 +466,126 @@
 	font-weight: 300;
 }
 
-/* the quote starts where the timeline's axis starts */
+/* ---------- Perguntas frequentes ---------- */
+.faq {
+	display: grid;
+	gap: 40px;
+}
+
+.perguntas {
+	border-top: 1px solid var(--hair);
+}
+
+.perguntas details {
+	border-bottom: 1px solid var(--hair);
+}
+
+.perguntas summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	padding: 20px 0;
+	font-weight: 500;
+	line-height: 1.4;
+	list-style: none;
+	cursor: pointer;
+}
+
+.perguntas summary::-webkit-details-marker {
+	display: none;
+}
+
+/* plus that turns into minus, drawn so screen readers have nothing to read */
+.perguntas summary::after {
+	content: '';
+	flex: none;
+	width: 16px;
+	height: 16px;
+	background:
+		linear-gradient(var(--violeta), var(--violeta)) center / 100% 2px no-repeat,
+		linear-gradient(var(--violeta), var(--violeta)) center / 2px 100% no-repeat;
+}
+
+.perguntas details[open] summary::after {
+	background: linear-gradient(var(--violeta), var(--violeta)) center / 100% 2px no-repeat;
+}
+
+.perguntas details p {
+	max-width: 40em;
+	margin: 0 0 24px;
+	color: var(--muted);
+}
+
+/* ---------- Rodapé ---------- */
+.rodape {
+	padding-block: 64px 40px;
+}
+
+.rodapeTopo {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 40px;
+}
+
+.rodapeLogo {
+	width: 112px;
+	height: auto;
+}
+
+.rodapeLinks {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 32px;
+	max-width: 40em;
+	font-size: 16px;
+}
+
+.rodapeLinks li {
+	display: flex;
+	align-items: center;
+}
+
+.rodapeLinks a {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 32px;
+	color: #fff;
+	text-decoration: none;
+}
+
+.rodapeLinks a:hover {
+	text-decoration: underline;
+	text-underline-offset: 0.3em;
+}
+
+.rodapeLinks svg {
+	width: 18px;
+	height: 18px;
+	color: var(--lilas);
+}
+
+.rodapeNota {
+	margin: 48px 0 0;
+	padding-top: 24px;
+	border-top: 1px solid var(--linha);
+	color: var(--fg2);
+	font-size: 14px;
+}
+
 @media (min-width: 1024px) {
+	/* the quote starts where the timeline's axis starts */
 	.visaoIn {
 		padding-left: calc(var(--pad) + 160px);
+	}
+
+	.faq {
+		grid-template-columns: calc(var(--wk) * 8) minmax(0, 1fr);
+		column-gap: calc(var(--wk) * 2);
+		align-items: start;
 	}
 }
 
