@@ -97,7 +97,9 @@
 		margin-left: auto;
 	}
 
+	/* first in the DOM (focus order), last on screen */
 	.burger {
+		order: 1;
 		display: grid;
 		place-content: center;
 		gap: 5px;

@@ -18,12 +18,13 @@ function ler(form: HTMLFormElement): LeadForm {
 
 const erroProps = (id: string, erro?: string) => (erro ? { 'aria-invalid': true, 'aria-describedby': `${id}-erro` } : {});
 
+// Every text field here is required; only the message is optional, and its label says so.
 function Texto({ nome, rotulo, erro, ...input }: { nome: keyof LeadForm; rotulo: string; erro?: string } & React.InputHTMLAttributes<HTMLInputElement>) {
 	const id = `d-${nome}`;
 	return (
 		<div className={s.campo}>
 			<label htmlFor={id}>{rotulo}</label>
-			<input id={id} name={nome} {...input} {...erroProps(id, erro)} />
+			<input id={id} name={nome} aria-required="true" {...input} {...erroProps(id, erro)} />
 			{erro && (
 				<p id={`${id}-erro`} className={s.erro}>
 					{erro}
@@ -37,7 +38,7 @@ function Texto({ nome, rotulo, erro, ...input }: { nome: keyof LeadForm; rotulo:
 function Chips({ nome, legenda, opcoes, erro }: { nome: keyof LeadForm; legenda: string; opcoes: string[]; erro?: string }) {
 	const id = `d-${nome}`;
 	return (
-		<fieldset className={`${s.grupo} ${s.largo}`}>
+		<fieldset role="radiogroup" aria-required="true" className={`${s.grupo} ${s.largo}`}>
 			<legend>{legenda}</legend>
 			<div className={s.chips}>
 				{opcoes.map((o) => (
@@ -81,12 +82,13 @@ export default function Diagnostico() {
 		if (el instanceof HTMLElement) el.focus();
 	}
 
-	// A fixed field drops its message at once; new messages wait for the next send.
+	// A fixed field drops its message at once; other messages keep the send's text until the next send,
+	// so a phone being retyped never flashes "Falta o DDD" halfway through.
 	function corrigir(ev: React.FormEvent<HTMLFormElement>) {
 		const atuais = validateLead(ler(ev.currentTarget));
 		setErros((antes) => {
 			const r: LeadErrors = {};
-			for (const k of ORDEM) if (antes[k] && atuais[k]) r[k] = atuais[k];
+			for (const k of ORDEM) if (antes[k] && atuais[k]) r[k] = antes[k];
 			return r;
 		});
 	}
