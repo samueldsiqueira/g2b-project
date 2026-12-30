@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { diagnostico, links } from '@/lib/lp/content';
+import { diagnostico } from '@/lib/lp/content';
 import { validateLead, type LeadErrors, type LeadForm } from '@/lib/lp/validate';
 import Exemplo from './Exemplo';
 import lp from './lp.module.css';
@@ -114,9 +114,8 @@ export default function Diagnostico() {
 							<p className={s.pronto}>Pronto. A G2B vai te chamar no WhatsApp para marcar o horário do seu diagnóstico.</p>
 							<p className={s.aviso}>Protótipo: nada foi enviado.</p>
 							<p>
-								<a href={links.whatsapp} target="_blank" rel="noopener noreferrer" className={lp.link}>
-									Prefere falar agora? Chame no WhatsApp
-								</a>
+								{/* unavailable until Gisele sends her number (links.whatsapp is a placeholder) */}
+								<span className={lp.indisponivel}>Prefere falar agora? Chame no WhatsApp</span>
 								<Exemplo />
 							</p>
 						</div>

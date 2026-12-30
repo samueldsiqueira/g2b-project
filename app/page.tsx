@@ -47,11 +47,12 @@ export default function Inicio() {
 								<FaEnvelope aria-hidden="true" />
 								{links.email}
 							</a>
+							{/* unavailable until Gisele sends her number (links.whatsapp is a placeholder) */}
 							<span className={s.whats}>
-								<a href={links.whatsapp} target="_blank" rel="noopener noreferrer">
+								<span className={lp.indisponivel}>
 									<FaWhatsapp aria-hidden="true" />
 									WhatsApp
-								</a>
+								</span>
 								<Exemplo />
 							</span>
 						</div>

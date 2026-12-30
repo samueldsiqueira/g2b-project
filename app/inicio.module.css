@@ -256,25 +256,12 @@
 	height: 18px;
 }
 
-/* until Gisele sends her number the link carries the "exemplo" tag, like the prototype's footer */
+/* unavailable until Gisele sends her number: dimmed text with the "exemplo" tag, as in the prototype's footer */
 .whats {
 	display: inline-flex;
 	align-items: center;
-}
-
-.whats a {
-	display: inline-flex;
-	align-items: center;
-	gap: 8px;
 	min-height: 44px;
-	color: #fff;
 	font-weight: 500;
-	text-decoration: none;
-}
-
-.whats a:hover {
-	text-decoration: underline;
-	text-underline-offset: 0.3em;
 }
 
 .whats svg {

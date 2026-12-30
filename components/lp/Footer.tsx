@@ -25,10 +25,11 @@ export default function Footer() {
 							</a>
 						</li>
 						<li>
-							<a href={links.whatsapp} target="_blank" rel="noopener noreferrer">
+							{/* unavailable until Gisele sends her number (links.whatsapp is a placeholder) */}
+							<span className={lp.indisponivel}>
 								<FaWhatsapp aria-hidden="true" />
 								WhatsApp
-							</a>
+							</span>
 							<Exemplo />
 						</li>
 						{redes.map(({ nome, href, Icone }) => (

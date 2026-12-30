@@ -222,6 +222,17 @@
 	color: var(--violeta);
 }
 
+/* a channel that is not live yet (WhatsApp, until Gisele sends her number): plain text, dimmed, next to
+   its "exemplo" tag */
+.indisponivel {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 32px;
+	opacity: 0.7;
+	cursor: not-allowed;
+}
+
 .exemplo {
 	display: inline-block;
 	margin-left: 0.5em;
