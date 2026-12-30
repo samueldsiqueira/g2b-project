@@ -122,6 +122,7 @@ export default function Trajetoria() {
 													left: `${left}%`,
 													width: encosta ? `calc(${right - left}% - 2px)` : `${right - left}%`,
 													top: LANES[i].barTop(j),
+														['--x' as string]: left,
 												}}
 											>
 												<span className={t.barTxt}>{p.rotulo}</span>
@@ -139,7 +140,7 @@ export default function Trajetoria() {
 											tabIndex={0}
 											aria-label={`${m.ano}, ${m.detalhe}`}
 											className={`${t.mk} ${t.dot}`}
-											style={{ left: `${yearToPct(m.ano)}%`, top: LANES[i].dotTop }}
+											style={{ left: `${yearToPct(m.ano)}%`, top: LANES[i].dotTop, '--x': yearToPct(m.ano) } as React.CSSProperties}
 										>
 											<span className={`${t.rot} ${j % 2 ? t.baixo : t.cima}`}>{m.rotulo}</span>
 											<span className={`${t.dica} ${t[tipAlign(yearToPct(m.ano))]}`} aria-hidden="true">

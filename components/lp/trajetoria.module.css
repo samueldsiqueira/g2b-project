@@ -208,13 +208,14 @@
 	top: 20px;
 }
 
-/* period: 18px bar, 4px corners */
+/* period: 18px bar, 4px corners; the fill is a gradient so it can grow from the left */
 .bar {
+	--cor: var(--violeta);
 	box-sizing: border-box;
 	height: 18px;
 	padding-left: 8px;
 	border-radius: 4px;
-	background: var(--violeta);
+	background: linear-gradient(var(--cor), var(--cor)) no-repeat 0 0 / 100% 100%;
 	color: #fff;
 	font-size: 12px;
 	font-weight: 500;
@@ -241,8 +242,61 @@
 }
 
 .barEx {
-	background: var(--lilas);
+	--cor: var(--lilas);
 	color: var(--noite);
+}
+
+/* As the chart rises, the schedule fills in by year: each mark's start is offset by --x (its left
+   position, 0 to 100), bars grow from the left, then their names and the milestone labels appear.
+   Without scroll-driven animation support, or with reduced motion, the chart is drawn from the start. */
+@supports (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) {
+		.plot {
+			view-timeline: --traj block;
+		}
+
+		.bar {
+			animation: enche linear both;
+			animation-timeline: --traj;
+			animation-range: cover calc(12% + var(--x) * 0.2%) cover calc(25% + var(--x) * 0.2%);
+		}
+
+		.barTxt {
+			animation: aparece linear both;
+			animation-timeline: --traj;
+			animation-range: cover calc(20% + var(--x) * 0.2%) cover calc(27% + var(--x) * 0.2%);
+		}
+
+		.dot {
+			animation: surge linear both;
+			animation-timeline: --traj;
+			animation-range: cover calc(12% + var(--x) * 0.2%) cover calc(18% + var(--x) * 0.2%);
+		}
+
+		.rot {
+			animation: aparece linear both;
+			animation-timeline: --traj;
+			animation-range: cover calc(16% + var(--x) * 0.2%) cover calc(23% + var(--x) * 0.2%);
+		}
+	}
+}
+
+@keyframes enche {
+	from {
+		background-size: 0% 100%;
+	}
+}
+
+@keyframes aparece {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes surge {
+	from {
+		transform: scale(0);
+	}
 }
 
 .dica {

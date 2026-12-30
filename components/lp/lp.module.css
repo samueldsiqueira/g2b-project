@@ -80,6 +80,59 @@
 		var(--wk) 100%;
 }
 
+/* Section milestones: the hero's milestone (white ring, yellow eye) on a night chip, sitting on each
+   section's top edge at the content's left margin, like milestones on the schedule. With scroll-driven
+   animation support it arrives large and faint and shrinks into place as the section rises. */
+.trilho {
+	overflow-x: clip;
+}
+
+.trilho > section + section {
+	position: relative;
+}
+
+.trilho > section + section::after {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: max(var(--pad), calc((100% - 1296px) / 2));
+	z-index: 1;
+	box-sizing: border-box;
+	width: 22px;
+	height: 22px;
+	border: 3px solid #fff;
+	border-radius: 50%;
+	background: radial-gradient(circle, var(--amarelo) 0 4px, var(--noite) 4.5px);
+	box-shadow: 0 0 0 3px var(--noite);
+	transform: translate(-50%, -50%);
+	pointer-events: none;
+}
+
+@supports (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) {
+		.trilho > section + section {
+			view-timeline: --secao block;
+		}
+
+		.trilho > section + section::after {
+			animation: pousa linear both;
+			animation-timeline: --secao;
+			animation-range: cover 0% cover 55vh;
+		}
+	}
+}
+
+@keyframes pousa {
+	from {
+		transform: translate(-50%, -50%) scale(5);
+		opacity: 0.25;
+	}
+	to {
+		transform: translate(-50%, -50%) scale(1);
+		opacity: 1;
+	}
+}
+
 .h2 {
 	margin: 0;
 	font-size: 48px;
