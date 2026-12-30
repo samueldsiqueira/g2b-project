@@ -14,7 +14,7 @@ Esta etapa entrega um **protótipo navegável**, feito como página de verdade n
 
 | Fonte | O que vale dela |
 |---|---|
-| Esboço da Gisele (`C:\Users\Admin\Downloads\Draft do Site.pptx`, 12 slides, 6 ocultos) | **A disposição e o conteúdo:** ordem das seções, textos, menu e botão. As cores e o visual dela **não** valem; servem só para dar a ideia (Samuel, 2026-12-30). |
+| Esboço da Gisele (o PowerPoint "Draft do Site", 12 slides, 6 ocultos) | **A disposição e o conteúdo:** ordem das seções, textos, menu e botão. As cores e o visual dela **não** valem; servem só para dar a ideia (Samuel, 2026-12-30). |
 | trentim.com | **Estilo:** premium, escuro, confiante, uma única porta de conversão com formulário qualificador. Nada de copiar texto, layout ou os cacoetes visuais dele. |
 | Logo de 2010 (`nogithubup/`) | Formas e cores originais da marca, **repaginadas sem perder a originalidade**. |
 | Instagram @g2b_gestaodeprojetos | Tom de voz, bio atual, a frase "Você aprende muito! Mas aplica quanto?" e a existência de fotos reais dela em aula e em oficinas. |
@@ -52,7 +52,7 @@ Esta etapa entrega um **protótipo navegável**, feito como página de verdade n
 - **Preview pode pedir login:** a Vercel costuma proteger os previews. Para a Gisele abrir, gerar o link de compartilhamento no painel da Vercel ou liberar a proteção do preview.
 - **`nogithubup/` não é versionada** (está no `.gitignore`). O que for usado vai para `public/` em versão otimizada para web.
 - **Os recortes da Gisele** (`public/gisele/png-sem-fundo/`) têm 3000×4500 px e de 15 a 23 MB cada. Gerar versões para web é obrigatório (com `next/image` ou arquivos menores).
-- **Arquivos pessoais já públicos (risco atual, fora do protótipo):** `public/gisele/` contém diplomas escaneados, certificados do PMI em PDF, 11 fotos originais de cerca de 5 MB cada, o kit de logo (TIF e EPS) e a pasta `__MACOSX`. Tudo isso pode ser baixado hoje em g2b.com.br/gisele/… (o certificado de Professor do Ano responde 200) e está no repositório, que é público no GitHub. O protótipo não usa esses arquivos diretamente; a limpeza é decisão do Samuel (seção 10).
+- **Arquivos do site atual:** parte da pasta `public/` do site no ar precisa de revisão antes do lançamento. O protótipo não usa esses arquivos; a decisão é do Samuel (seção 10).
 - **LinkedIn inacessível** sem login: as datas da carreira ficam como exemplo (seção 6, linha da Trajetória).
 - **Geração de imagem da Gisele:** ela pediu o uso de IA e autorizou. O gerador do Figma só trabalha a partir de texto e serve para fundos, não para o rosto dela. Para gerá-la em cena é preciso o Weave com as fotos dela como referência, e a conta ainda não está ligada.
 - O número de WhatsApp em `components/WhatsAppButton.tsx` é de exemplo (`5521999999999`).
@@ -255,4 +255,4 @@ Ficam fora: as 11 fotos de estúdio da FGV (são retratos, não servem para Bast
 6. Lista real de oficinas, soluções e formatos de palestra.
 7. Confirmar o prêmio: o certificado diz "Prêmio PMI Rio Professor do Ano **2019**", entregue no Awards 2020; o esboço diz "Professora do Ano 2020". O protótipo usa 2019.
 8. Confirmar a bio: o protótipo usa a versão longa do esboço, em três parágrafos.
-9. Decidir sobre os arquivos pessoais em `public/gisele/` (diplomas, certificados, fotos originais), hoje públicos no site e no GitHub (seção 3).
+9. Revisar os arquivos da pasta `public/` do site atual antes do lançamento (seção 3).
