@@ -136,6 +136,14 @@
 	}
 }
 
+/* "Agendar diagnóstico" stays on one line beside the logo and the burger */
+@media (max-width: 359px) {
+	.cta {
+		padding: 8px 12px;
+		font-size: 13px;
+	}
+}
+
 /* ---------- topo ---------- */
 .hero {
 	/* while it closes, the milestone's ring is wider than the screen on a phone */
@@ -362,21 +370,10 @@
 		container-type: inline-size;
 	}
 
-	/* the longest bar row ("com resultados reais." plus the milestone) is 11.8em wide */
+	/* the schedule keeps its week steps; the longest row ("com resultados reais." plus the milestone)
+	   is 13.8em wide */
 	.h1 {
-		font-size: min(36px, 100cqw / 11.8);
-	}
-
-	.row:first-child {
-		white-space: normal;
-	}
-
-	.g2,
-	.g4,
-	.plan,
-	.prog,
-	.done {
-		width: auto;
+		font-size: min(36px, 100cqw / 13.8);
 	}
 
 	.foto {
@@ -386,5 +383,30 @@
 		max-width: none;
 		height: auto;
 		margin: 40px 0 0 auto;
+	}
+}
+
+/* phones: smaller steps, and bars as wide as their words; the longest row is then 11.6em wide */
+@media (max-width: 599px) {
+	.h1 {
+		font-size: min(36px, 100cqw / 11.6);
+	}
+
+	.row:first-child {
+		white-space: normal;
+	}
+
+	.g2 {
+		width: 1.5em;
+	}
+
+	.g4 {
+		width: 2.3em;
+	}
+
+	.plan,
+	.prog,
+	.done {
+		width: auto;
 	}
 }

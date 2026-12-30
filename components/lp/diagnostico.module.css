@@ -201,6 +201,24 @@
 	margin-top: 32px;
 }
 
+@media (max-width: 599px) {
+	.enviar {
+		width: 100%;
+	}
+}
+
+/* at 320px the card's inside is 232px wide; "Agendar diagnóstico grátis" needs a little more room */
+@media (max-width: 359px) {
+	.cartao {
+		padding-inline: 16px;
+	}
+
+	.cartao .enviar {
+		padding-inline: 12px;
+		font-size: 15px;
+	}
+}
+
 .privacidade {
 	margin: 12px 0 0;
 	color: var(--muted);

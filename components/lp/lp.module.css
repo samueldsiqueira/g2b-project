@@ -90,6 +90,8 @@
 .trilho {
 	/* middle of the empty band that .secPad leaves above and below the content */
 	--faixa: clamp(36px, 4.5vw, 64px);
+	/* a ring in a band starts this wide, so it is not cut flat by the section edge while it closes */
+	--de-faixa: calc(var(--faixa) * 2.4);
 }
 
 .trilho > section:not(:first-child, [id='trajetoria']) {
@@ -115,26 +117,29 @@
 	pointer-events: none;
 }
 
-.trilho > [id='quem-e-gisele'] { --x: 62%; --y: var(--faixa); --s: 40px; }
+/* A ring in the bottom band of one section and another in the top band of the next would read as a
+   pair, so once the rings move to bottom bands they stay there. */
+.trilho > [id='quem-e-gisele'] { --x: 62%; --y: var(--faixa); --de: var(--de-faixa); --s: 40px; }
 .trilho > .visao { --x: 88%; --y: 50%; --s: 64px; }
 .trilho > [id='sobre-g2b'] { --x: 76%; --y: 32%; --s: 48px; }
-.trilho > [id='oficinas'] { --x: 16%; --y: calc(100% - var(--faixa)); --s: 32px; }
-.trilho > [id='solucoes'] { --x: 62%; --y: var(--faixa); --s: 40px; }
-.trilho > [id='palestras-mentoria'] { --x: 86%; --y: calc(100% - var(--faixa)); --s: 56px; }
-.trilho > [id='bastidores'] { --x: 70%; --y: 22%; --s: 36px; }
-.trilho > [id='depoimentos'] { --x: 56%; --y: calc(100% - var(--faixa)); --s: 44px; }
-.trilho > [id='conteudos'] { --x: 88%; --y: var(--faixa); --s: 32px; }
+.trilho > [id='oficinas'] { --x: 16%; --y: calc(100% - var(--faixa)); --de: var(--de-faixa); --s: 32px; }
+.trilho > [id='solucoes'] { --x: 62%; --y: calc(100% - var(--faixa)); --de: var(--de-faixa); --s: 40px; }
+.trilho > [id='palestras-mentoria'] { --x: 86%; --y: calc(100% - var(--faixa)); --de: var(--de-faixa); --s: 56px; }
+.trilho > [id='bastidores'] { --x: 70%; --y: 27%; --s: 36px; }
+.trilho > [id='depoimentos'] { --x: 56%; --y: calc(100% - var(--faixa)); --de: var(--de-faixa); --s: 44px; }
+.trilho > [id='conteudos'] { --x: 88%; --y: calc(100% - var(--faixa)); --de: var(--de-faixa); --s: 32px; }
 .trilho > [id='diagnostico'] { --x: 18%; --y: 84%; --s: 60px; }
 .trilho > [id='faq'] { --x: 24%; --y: 70%; --s: 44px; }
 
 /* below 1024px the form and the FAQ go to one column and the text runs wider, so the ornaments
    that sat beside text move into the bands */
 @media (max-width: 1023px) {
-	.trilho > .visao { --x: 20%; --y: calc(100% - clamp(32px, 4vw, 56px)); --s: 44px; }
-	.trilho > [id='sobre-g2b'] { --x: 84%; --y: var(--faixa); --s: 40px; }
-	.trilho > [id='bastidores'] { --x: 46%; --y: var(--faixa); }
-	.trilho > [id='diagnostico'] { --x: 24%; --y: calc(100% - var(--faixa)); --s: 44px; }
-	.trilho > [id='faq'] { --x: 70%; --y: calc(100% - var(--faixa)); --s: 40px; }
+	.trilho > .visao { --x: 20%; --y: clamp(32px, 4vw, 56px); --de: calc(clamp(32px, 4vw, 56px) * 2.4); --s: 44px; }
+	.trilho > [id='sobre-g2b'] { --x: 84%; --y: var(--faixa); --de: var(--de-faixa); --s: 40px; }
+	.trilho > [id='palestras-mentoria'] { --s: 44px; }
+	.trilho > [id='bastidores'] { --x: 46%; --y: calc(100% - var(--faixa)); --de: var(--de-faixa); }
+	.trilho > [id='diagnostico'] { --x: 24%; --y: calc(100% - var(--faixa)); --de: var(--de-faixa); --s: 44px; }
+	.trilho > [id='faq'] { --x: 70%; --y: calc(100% - var(--faixa)); --de: var(--de-faixa); --s: 40px; }
 }
 
 @supports (animation-timeline: view()) {
@@ -155,8 +160,8 @@
 
 @keyframes fecha {
 	from {
-		width: 5em;
-		height: 5em;
+		width: var(--de, 5em);
+		height: var(--de, 5em);
 		border-color: transparent;
 	}
 	40% {
@@ -302,11 +307,25 @@
 }
 
 /* ---------- cards: oficinas, soluções, palestras, conteúdos ---------- */
+/* one column on phones; the six oficinas go two by two on tablets; from 900px three columns, each
+   card starting on a month line of the schedule grid (8 weeks per card, 20px gaps) */
 .cards {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+	grid-template-columns: minmax(0, 1fr);
 	gap: 20px;
 	margin-top: 48px;
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+	.cards:has(> :nth-child(4)) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 900px) {
+	.cards {
+		grid-template-columns: repeat(3, calc(var(--wk) * 8 - 20px));
+	}
 }
 
 .card {
@@ -450,10 +469,11 @@
 }
 
 /* ---------- Bastidores ---------- */
-/* minmax(0, 1fr): with aspect-ratio, a tall card would otherwise widen its column past the screen */
+/* each tile starts on a week line (6 weeks per tile, 20px gaps); fixed tracks also keep a tall tile,
+   with its aspect-ratio, from widening its column past the screen */
 .vagas {
 	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
+	grid-template-columns: repeat(4, calc(var(--wk) * 6 - 20px));
 	gap: 20px;
 	margin-top: 48px;
 }
@@ -741,8 +761,18 @@
 	}
 }
 
+@media (max-width: 599px) {
+	/* the headline on a phone is about 28px at 375; section titles no longer outsize it */
+	.h2 {
+		font-size: 28px;
+	}
+}
+
 @media (max-width: 399px) {
+	/* "Agendar diagnóstico grátis" then fits on one line in the form card at 320px */
 	.pill {
+		padding-inline: 20px;
+		font-size: 16px;
 		white-space: normal;
 		text-align: center;
 	}
