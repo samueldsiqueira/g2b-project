@@ -237,14 +237,48 @@
 	column-gap: 24px;
 }
 
-.email {
-	gap: 10px;
+/* the two direct channels side by side; the social networks go on the line below */
+.canais {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 28px;
 	margin-bottom: 24px;
 }
 
-.email svg {
+.email {
+	gap: 10px;
+}
+
+.email svg,
+.whats svg {
 	width: 18px;
 	height: 18px;
+}
+
+/* until Gisele sends her number the link carries the "exemplo" tag, like the prototype's footer */
+.whats {
+	display: inline-flex;
+	align-items: center;
+}
+
+.whats a {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 44px;
+	color: #fff;
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.whats a:hover {
+	text-decoration: underline;
+	text-underline-offset: 0.3em;
+}
+
+.whats svg {
+	color: var(--lilas);
 }
 
 .nota {
@@ -324,6 +358,11 @@
 	/* the headline row (task name, bar and milestone) is 14.3em wide */
 	.titulo {
 		font-size: min(36px, 100cqw / 14.3);
+	}
+
+	/* the photo is below the text now, so the channels can use the whole width */
+	.contato {
+		max-width: none;
 	}
 
 	/* the photo stands on the line that opens the footer note */

@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { Poppins } from 'next/font/google';
-import { FaEnvelope } from 'react-icons/fa';
+import { FaEnvelope, FaWhatsapp } from 'react-icons/fa';
+import Exemplo from '@/components/lp/Exemplo';
 import { redes } from '@/components/lp/Footer';
 import Logo from '@/components/lp/Logo';
 import lp from '@/components/lp/lp.module.css';
@@ -41,10 +42,19 @@ export default function Inicio() {
 						site novo não fica pronto, fale com a G2B por e-mail ou acompanhe nas redes.
 					</p>
 					<div className={s.contato}>
-						<a className={`${lp.pill} ${s.email}`} href={`mailto:${links.email}`}>
-							<FaEnvelope aria-hidden="true" />
-							{links.email}
-						</a>
+						<div className={s.canais}>
+							<a className={`${lp.pill} ${s.email}`} href={`mailto:${links.email}`}>
+								<FaEnvelope aria-hidden="true" />
+								{links.email}
+							</a>
+							<span className={s.whats}>
+								<a href={links.whatsapp} target="_blank" rel="noopener noreferrer">
+									<FaWhatsapp aria-hidden="true" />
+									WhatsApp
+								</a>
+								<Exemplo />
+							</span>
+						</div>
 						<ul className={lp.rodapeLinks}>
 							{redes.map(({ nome, href, Icone }) => (
 								<li key={nome}>
