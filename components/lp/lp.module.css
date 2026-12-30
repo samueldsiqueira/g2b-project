@@ -125,6 +125,10 @@
 	text-decoration-thickness: 2px;
 }
 
+.secClara .link {
+	color: var(--violeta);
+}
+
 .exemplo {
 	display: inline-block;
 	margin-left: 0.5em;
@@ -141,9 +145,102 @@
 	white-space: nowrap;
 }
 
+/* ---------- Quem é ---------- */
+.quem {
+	display: grid;
+	grid-template-columns: 5fr 7fr;
+	align-items: end;
+	column-gap: var(--wk);
+	padding-top: clamp(72px, 9vw, 128px);
+}
+
+.quemFoto {
+	width: 100%;
+	height: auto;
+	max-height: 760px;
+	object-fit: contain;
+	object-position: bottom left;
+	filter: grayscale(1) contrast(1.06);
+}
+
+.quemTexto {
+	align-self: center;
+	padding-bottom: clamp(48px, 6vw, 96px);
+}
+
+.quemTexto p {
+	max-width: 36em;
+	margin: 20px 0 0;
+	color: var(--muted);
+}
+
+.quemTexto .h2 + p {
+	margin-top: 32px;
+}
+
+/* ---------- Visão e propósito ---------- */
+.visao {
+	border-top: 1px solid var(--hair);
+}
+
+.visaoIn {
+	padding-block: clamp(64px, 8vw, 112px);
+}
+
+.citacao {
+	max-width: 20em;
+	margin: 0;
+	font-size: 36px;
+	font-style: italic;
+	font-weight: 300;
+	line-height: 1.35;
+	letter-spacing: -0.01em;
+}
+
+.citacao p {
+	margin: 0;
+}
+
+.assinatura {
+	margin-top: 20px;
+	color: var(--muted);
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.visaoLink {
+	display: inline-block;
+	margin-top: 40px;
+}
+
+/* the quote starts where the timeline's axis starts */
+@media (min-width: 1024px) {
+	.visaoIn {
+		padding-left: calc(var(--pad) + 160px);
+	}
+}
+
 @media (max-width: 899px) {
 	.h2 {
 		font-size: 36px;
+	}
+
+	.quem {
+		grid-template-columns: 1fr;
+	}
+
+	.quemTexto {
+		padding-bottom: 0;
+	}
+
+	.quemFoto {
+		order: 2;
+		width: min(80%, 360px);
+		margin-top: 40px;
+	}
+
+	.citacao {
+		font-size: 24px;
 	}
 }
 
