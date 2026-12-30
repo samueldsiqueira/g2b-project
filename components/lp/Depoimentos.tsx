@@ -25,7 +25,18 @@ export default function Depoimentos() {
 					<p>Experiência em</p>
 					<ul>
 						{depoimentos.experiencia.map((e) => (
-							<li key={e}>{e}</li>
+							<li key={e.nome}>
+								{/* plain img: next/image does not optimize SVG, and width/height keep the row from jumping */}
+								{/* eslint-disable-next-line @next/next/no-img-element */}
+								<img
+									src={e.logo}
+									alt={e.nome}
+									width={Math.round(e.altura * e.proporcao)}
+									height={e.altura}
+									loading="lazy"
+									style={{ '--h': `${e.altura}px` } as React.CSSProperties}
+								/>
+							</li>
 						))}
 					</ul>
 				</div>

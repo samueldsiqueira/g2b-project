@@ -203,7 +203,7 @@ A ordem segue o esboço e o menu da Gisele: topo, "Quem é", trajetória e visã
 | 8 | Soluções `#solucoes` | escuro | Consultoria e assessoria empresarial: 3 cards (por exemplo estruturação de PMO, diagnóstico de portfólio, gestão de riscos). | Exemplo |
 | 9 | Palestras & Mentoria `#palestras-mentoria` | claro | Formatos com duração: palestra, workshop in-company, mentoria executiva individual. | Exemplo |
 | 10 | Bastidores `#bastidores` | escuro | Galeria com 4 vagas no protótipo, preenchidas com placeholders marcados (seção 7). | Pendente |
-| 11 | Depoimentos `#depoimentos` | claro | De 2 a 3 depoimentos e a faixa "Experiência em" com Odebrecht, Bechtel, Vivo e Petrobras em texto (seção 8). | Depoimentos exemplo |
+| 11 | Depoimentos `#depoimentos` | claro | De 2 a 3 depoimentos e a faixa "Experiência em" com os logos oficiais de Odebrecht, Bechtel, Vivo e Petrobras (seção 8; pedido do Samuel, 2026-12-30). | Depoimentos exemplo |
 | 12 | Conteúdos `#conteudos` | escuro | Três cards levando a Instagram (série Pocket Pills), YouTube (@g2b425) e LinkedIn. Os links reais estão em `app/page.tsx`. | Real (links) |
 | 13 | **Diagnóstico grátis** `#diagnostico` | escuro | Esquerda: título "Diagnóstico grátis"; "Uma conversa de 45 minutos com a Gisele sobre os projetos da sua equipe: onde a entrega trava e o que fazer primeiro."; três passos: você conta sobre sua equipe no formulário; a G2B te chama no WhatsApp para marcar o horário; na conversa, você sai com o diagnóstico e um caminho sugerido, sem compromisso. Direita: o formulário (6.1). | Texto exemplo |
 | 14 | Perguntas frequentes `#faq` | claro | De 5 a 6 perguntas em sanfona (como funciona o diagnóstico, quanto custa, formatos, in-company, prazos). | Exemplo |
@@ -237,7 +237,7 @@ Ficam fora: as 11 fotos de estúdio da FGV (são retratos, não servem para Bast
 - Como carregar a Poppins só na rota (`next/font/google` recomendado).
 - O texto dos blocos de exemplo, no tom do Instagram dela (direto, com humor leve), sem inventar números como fato.
 - Ícones (react-icons já está instalado).
-- Logos de empresas e instituições: só se houver arte oficial; senão, nomes em texto. Nunca dar a entender que são clientes da G2B quando são empresas onde ela trabalhou ("Experiência em", não "Clientes").
+- Logos de empresas e instituições: só a arte oficial, sem redesenhar nem recolorir (os de "Experiência em" vêm do Wikimedia Commons, em domínio público); sem arte oficial, nomes em texto. Antes do lançamento, a Gisele confirma se pode usar cada marca. Nunca dar a entender que são clientes da G2B quando são empresas onde ela trabalhou ("Experiência em", não "Clientes").
 - O posicionamento fino das dicas do gráfico.
 
 ## 9. Fora desta etapa (decidir antes do lançamento)

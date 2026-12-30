@@ -441,8 +441,8 @@
 .experiencia {
 	display: flex;
 	flex-wrap: wrap;
-	align-items: baseline;
-	gap: 12px 40px;
+	align-items: center;
+	gap: 20px 48px;
 	margin-top: 72px;
 	padding-top: 32px;
 	border-top: 1px solid var(--hair);
@@ -458,12 +458,25 @@
 .experiencia ul {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 8px 40px;
+	align-items: center;
+	gap: 24px 48px;
 }
 
-.experiencia li {
-	font-size: 24px;
-	font-weight: 300;
+/* each logo has its own optical height (--h, set inline); phones get 80% of it */
+.experiencia img {
+	display: block;
+	width: auto;
+	height: var(--h);
+}
+
+@media (max-width: 599px) {
+	.experiencia ul {
+		gap: 20px 32px;
+	}
+
+	.experiencia img {
+		height: calc(var(--h) * 0.8);
+	}
 }
 
 /* ---------- Perguntas frequentes ---------- */

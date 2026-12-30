@@ -151,7 +151,13 @@ export const depoimentos = {
 		{ texto: 'A Gisele traduz o método para a nossa realidade. A equipe aplicou na semana seguinte.', autor: 'Diretora de operações, construção civil' },
 		{ texto: 'O diagnóstico mostrou onde a gente travava. Parecia óbvio depois, mas ninguém tinha visto.', autor: 'Coordenador de PMO, telecomunicações' },
 	],
-	experiencia: ['Odebrecht', 'Bechtel', 'Vivo', 'Petrobras'],
+	// Official logos from Wikimedia Commons (public domain), unaltered; altura balances them optically, proporcao = width / height.
+	experiencia: [
+		{ nome: 'Odebrecht', logo: '/prototipo/marcas/odebrecht.svg', altura: 34, proporcao: 136.437 / 29.944 },
+		{ nome: 'Bechtel', logo: '/prototipo/marcas/bechtel.svg', altura: 56, proporcao: 106.135 / 80 },
+		{ nome: 'Vivo', logo: '/prototipo/marcas/vivo.svg', altura: 40, proporcao: 620.1 / 193.38 },
+		{ nome: 'Petrobras', logo: '/prototipo/marcas/petrobras.svg', altura: 34, proporcao: 500 / 98 },
+	],
 };
 
 // Real channels.
