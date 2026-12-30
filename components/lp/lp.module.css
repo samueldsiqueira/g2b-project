@@ -1,0 +1,148 @@
+/* Tokens and shared pieces of the /prototipo landing page (spec section 5). */
+.root {
+	--noite: #2c1358;
+	--violeta: #6b3fc6;
+	--lilas: #cbb8f7;
+	--amarelo: #f5c33b;
+	--vermelho: #d93a3f;
+	--papel: #f7f4fc;
+	--muted: #5b4f78;
+	--hair: #e4ddf1;
+	--pad: clamp(20px, 5vw, 72px);
+	/* one schedule week; the content box is 24 weeks wide from 900px up */
+	--wk: clamp(28px, 3.75vw, 54px);
+	background: var(--papel);
+	color: var(--noite);
+	font-size: 18px;
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+.root section[id] {
+	scroll-margin-top: 72px;
+}
+
+.root :focus-visible {
+	outline: 2px solid var(--noite);
+	outline-offset: 3px;
+}
+
+.container {
+	position: relative;
+	max-width: calc(1296px + 2 * var(--pad));
+	margin-inline: auto;
+	padding-inline: var(--pad);
+}
+
+.secEscura {
+	--fg2: rgba(255, 255, 255, 0.8);
+	--linha: rgba(203, 184, 247, 0.24);
+	background: var(--noite);
+	color: #fff;
+}
+
+.secEscura :focus-visible {
+	outline-color: #fff;
+}
+
+.secClara {
+	--fg2: var(--muted);
+	--linha: var(--hair);
+	background: var(--papel);
+	color: var(--noite);
+}
+
+.secPad {
+	padding-block: clamp(72px, 9vw, 128px);
+}
+
+/* Schedule columns on dark sections: a week line every --wk and a month line every 4 weeks (spec 5.4). */
+.grade {
+	isolation: isolate;
+}
+
+.grade::before {
+	content: '';
+	position: absolute;
+	inset: 0 var(--pad);
+	z-index: -1;
+	pointer-events: none;
+	background-image:
+		linear-gradient(90deg, rgba(203, 184, 247, 0.14) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(203, 184, 247, 0.06) 1px, transparent 1px);
+	background-size:
+		calc(var(--wk) * 4) 100%,
+		var(--wk) 100%;
+}
+
+.h2 {
+	margin: 0;
+	font-size: 48px;
+	font-weight: 300;
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+}
+
+.lead {
+	max-width: 40em;
+	margin: 24px 0 0;
+	color: var(--fg2);
+}
+
+.pill {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 48px;
+	padding: 12px 28px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--amarelo);
+	color: var(--noite);
+	font: inherit;
+	font-size: 18px;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.pill:hover {
+	filter: brightness(1.06);
+}
+
+.link {
+	color: inherit;
+	font-weight: 500;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.35em;
+}
+
+.link:hover {
+	text-decoration-thickness: 2px;
+}
+
+.exemplo {
+	display: inline-block;
+	margin-left: 0.5em;
+	padding: 0 0.6em;
+	border-radius: 999px;
+	background: var(--vermelho);
+	color: #fff;
+	font-size: 12px;
+	font-style: normal;
+	font-weight: 600;
+	line-height: 1.6;
+	letter-spacing: 0.02em;
+	vertical-align: middle;
+	white-space: nowrap;
+}
+
+@media (max-width: 899px) {
+	.h2 {
+		font-size: 36px;
+	}
+}
