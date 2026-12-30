@@ -146,3 +146,10 @@
 		font-size: 36px;
 	}
 }
+
+@media (max-width: 399px) {
+	.pill {
+		white-space: normal;
+		text-align: center;
+	}
+}
