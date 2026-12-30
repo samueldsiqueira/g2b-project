@@ -3,7 +3,7 @@ import Exemplo from './Exemplo';
 import lp from './lp.module.css';
 
 // Oficinas, Soluções and Palestras share one card grid; all three are example copy (spec section 6).
-function Secao({ id, escura, titulo, intro, children }: { id: string; escura?: boolean; titulo: string; intro: string; children: React.ReactNode }) {
+function Secao({ id, escura, titulo, intro, children, fim }: { id: string; escura?: boolean; titulo: string; intro: string; children: React.ReactNode; fim?: React.ReactNode }) {
 	return (
 		<section id={id} className={escura ? lp.secEscura : lp.secClara}>
 			<div className={`${lp.container} ${lp.secPad} ${escura ? lp.grade : ''}`}>
@@ -13,6 +13,7 @@ function Secao({ id, escura, titulo, intro, children }: { id: string; escura?: b
 				</h2>
 				<p className={lp.lead}>{intro}</p>
 				<div className={lp.cards}>{children}</div>
+				{fim}
 			</div>
 		</section>
 	);
@@ -49,7 +50,20 @@ export function Solucoes() {
 
 export function Palestras() {
 	return (
-		<Secao id="palestras-mentoria" titulo="Palestras & Mentoria" intro={palestras.intro}>
+		<Secao
+			id="palestras-mentoria"
+			titulo="Palestras & Mentoria"
+			intro={palestras.intro}
+			// mid-page CTA, after the last of the three offers
+			fim={
+				<div className={lp.fimOferta}>
+					<p>Não sabe qual formato serve para a sua equipe? O diagnóstico grátis ajuda a escolher.</p>
+					<a className={lp.pill} href="#diagnostico">
+						Agendar diagnóstico grátis
+					</a>
+				</div>
+			}
+		>
 			{palestras.itens.map((p) => (
 				<article key={p.formato} className={lp.card}>
 					<h3>{p.formato}</h3>

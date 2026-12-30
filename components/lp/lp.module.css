@@ -327,6 +327,18 @@
 	margin-top: 48px;
 }
 
+/* mid-page CTA below the Palestras cards */
+.fimOferta {
+	margin-top: 48px;
+}
+
+.fimOferta p {
+	max-width: 46em;
+	margin: 0 0 20px;
+	color: var(--fg2);
+	text-wrap: pretty;
+}
+
 @media (min-width: 600px) and (max-width: 899px) {
 	.cards:has(> :nth-child(4)) {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
