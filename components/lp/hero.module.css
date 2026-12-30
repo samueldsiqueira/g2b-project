@@ -138,6 +138,8 @@
 
 /* ---------- topo ---------- */
 .hero {
+	/* while it closes, the milestone's ring is wider than the screen on a phone */
+	overflow-x: clip;
 	min-height: min(100svh, 920px);
 	padding-top: calc(72px + clamp(64px, 8vw, 112px));
 	padding-bottom: clamp(64px, 8vw, 112px);
@@ -243,17 +245,30 @@
 	animation: tinge 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 1.4s both;
 }
 
-/* the milestone: the logo's eye */
+/* the milestone: the logo's eye. As in the section ornaments, the yellow dot stays put and the ring
+   closes in on it, here once the bars are drawn. The box keeps its size in the row; the ring is drawn
+   behind the headline. */
 .mile {
 	position: relative;
 	flex: none;
-	box-sizing: border-box;
 	width: 0.6em;
 	height: 0.6em;
 	margin-left: 0.2em;
+}
+
+.mile::before {
+	content: '';
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	z-index: -1;
+	box-sizing: border-box;
+	width: 0.6em;
+	height: 0.6em;
 	border: 0.1em solid #fff;
 	border-radius: 50%;
-	animation: surge 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) 2s both;
+	transform: translate(-50%, -50%);
+	animation: fecha 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 2s both;
 }
 
 .mile::after {
@@ -285,19 +300,21 @@
 	}
 }
 
-@keyframes surge {
+@keyframes fecha {
 	from {
-		transform: scale(0);
+		width: 5em;
+		height: 5em;
+		border-color: transparent;
 	}
-	to {
-		transform: scale(1);
+	40% {
+		border-color: #fff;
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
 	.bar::before,
 	.done > span,
-	.mile {
+	.mile::before {
 		animation: none;
 	}
 }
