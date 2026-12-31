@@ -1,6 +1,5 @@
 import { FaEnvelope, FaInstagram, FaLinkedinIn, FaTelegramPlane, FaWhatsapp, FaYoutube } from 'react-icons/fa';
 import { links, rodape } from '@/lib/lp/content';
-import Exemplo from './Exemplo';
 import Logo from './Logo';
 import lp from './lp.module.css';
 
@@ -30,7 +29,6 @@ export default function Footer() {
 								<FaWhatsapp aria-hidden="true" />
 								WhatsApp
 							</span>
-							<Exemplo />
 						</li>
 						{redes.map(({ nome, href, Icone }) => (
 							<li key={nome}>

@@ -116,7 +116,6 @@ export default function Diagnostico() {
 							<p>
 								{/* unavailable until Gisele sends her number (links.whatsapp is a placeholder) */}
 								<span className={lp.indisponivel}>Prefere falar agora? Chame no WhatsApp</span>
-								<Exemplo />
 							</p>
 						</div>
 					) : (
