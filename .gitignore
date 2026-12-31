@@ -32,3 +32,9 @@ yarn-error.log*
 
 # vercel
 .vercel
+
+# materiais brutos para o designer (não versionar)
+/nogithubup/
+
+# sessões de mockup do brainstorming (superpowers)
+/.superpowers/

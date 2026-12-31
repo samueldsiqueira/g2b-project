@@ -1,0 +1,412 @@
+/* Header and the schedule headline (spec 5.4 and 5.5). */
+
+/* ---------- header ---------- */
+.header {
+	position: fixed;
+	inset: 0 0 auto;
+	z-index: 50;
+	background: rgba(44, 19, 88, 0.85);
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+	color: #fff;
+}
+
+.header :focus-visible {
+	outline-color: #fff;
+}
+
+.headerIn {
+	display: flex;
+	align-items: center;
+	gap: 28px;
+	height: 72px;
+}
+
+.marca {
+	display: block;
+	flex: none;
+}
+
+.logo {
+	display: block;
+	width: auto;
+	height: 40px;
+}
+
+.nav {
+	margin-left: auto;
+}
+
+.nav ul {
+	display: flex;
+	gap: 24px;
+}
+
+.nav a {
+	color: rgba(255, 255, 255, 0.8);
+	font-size: 14px;
+	font-weight: 500;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.nav a:hover {
+	color: #fff;
+}
+
+.cta {
+	min-height: 40px;
+	padding: 8px 18px;
+	font-size: 14px;
+}
+
+.burger {
+	display: none;
+}
+
+/* the full menu needs about 1000px; below that it folds into the burger */
+@media (max-width: 1099px) {
+	.nav {
+		position: absolute;
+		top: 100%;
+		left: 0;
+		right: 0;
+		display: none;
+		margin: 0;
+		padding: 8px var(--pad) 24px;
+		border-block: 1px solid rgba(203, 184, 247, 0.2);
+		background: var(--noite);
+	}
+
+	.navAberto {
+		display: block;
+	}
+
+	.nav ul {
+		display: grid;
+		gap: 0;
+	}
+
+	.nav a {
+		display: block;
+		padding: 12px 0;
+		font-size: 18px;
+	}
+
+	.cta {
+		margin-left: auto;
+	}
+
+	/* first in the DOM (focus order), last on screen */
+	.burger {
+		order: 1;
+		display: grid;
+		place-content: center;
+		gap: 5px;
+		flex: none;
+		width: 44px;
+		height: 44px;
+		margin-right: -10px;
+		border: 0;
+		background: transparent;
+		color: #fff;
+		cursor: pointer;
+	}
+
+	.burger span {
+		display: block;
+		width: 22px;
+		height: 2px;
+		border-radius: 1px;
+		background: currentColor;
+	}
+}
+
+@media (max-width: 899px) {
+	.headerIn {
+		gap: 12px;
+	}
+
+	.logo {
+		height: 36px;
+	}
+
+	.cta {
+		padding: 8px 14px;
+	}
+}
+
+/* "Agendar diagnóstico" stays on one line beside the logo and the burger */
+@media (max-width: 359px) {
+	.cta {
+		padding: 8px 12px;
+		font-size: 13px;
+	}
+}
+
+/* ---------- topo ---------- */
+.hero {
+	/* while it closes, the milestone's ring is wider than the screen on a phone */
+	overflow-x: clip;
+	min-height: min(100svh, 920px);
+	padding-top: calc(72px + clamp(64px, 8vw, 112px));
+	padding-bottom: clamp(64px, 8vw, 112px);
+}
+
+.texto {
+	position: relative;
+	z-index: 1;
+	max-width: calc(var(--wk) * 14);
+}
+
+/* From 900px the h1 is one schedule week tall, so 1em = one week column. */
+.h1 {
+	margin: 0;
+	color: #fff;
+	font-size: var(--wk);
+	font-weight: 300;
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+}
+
+.row {
+	display: flex;
+	align-items: baseline;
+	white-space: nowrap;
+}
+
+/* "em" and "com" sit right-aligned before their bar, like a task name in a Gantt chart */
+.gut {
+	flex: none;
+	box-sizing: border-box;
+	padding-right: 0.28em;
+	text-align: right;
+}
+
+.g2 {
+	width: 2em;
+}
+
+.g4 {
+	width: 4em;
+}
+
+.bar {
+	position: relative;
+	flex: none;
+	box-sizing: border-box;
+	isolation: isolate;
+}
+
+.bar > span {
+	display: block;
+	padding: 0 0.3em;
+}
+
+.bar::before {
+	content: '';
+	position: absolute;
+	inset: 0.17em 0 0.09em;
+	z-index: -1;
+	border-radius: 0.12em;
+	animation: desenha 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* weeks 0–4, planned: outline only */
+.plan {
+	width: 4em;
+}
+
+.plan::before {
+	border: 0.045em solid rgba(203, 184, 247, 0.8);
+	animation-delay: 0.2s;
+}
+
+/* weeks 2–7, in progress */
+.prog {
+	width: 5em;
+}
+
+.prog::before {
+	background: var(--violeta);
+	animation-delay: 0.8s;
+}
+
+/* weeks 4–13, delivered */
+.done {
+	width: 9em;
+	font-weight: 400;
+}
+
+.done::before {
+	background: var(--amarelo);
+	animation-delay: 1.4s;
+}
+
+/* The text shows from the start: white on the night background, turning night-colored in step
+   with the yellow bar that wipes in under it. */
+.done > span {
+	background: linear-gradient(90deg, var(--noite) 50%, #fff 50%) 0 0 / 200% 100% no-repeat;
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	animation: tinge 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 1.4s both;
+}
+
+/* the milestone: the logo's eye. As in the section ornaments, the yellow dot stays put and the ring
+   closes in on it, here once the bars are drawn. The box keeps its size in the row; the ring is drawn
+   behind the headline. */
+.mile {
+	position: relative;
+	flex: none;
+	width: 0.6em;
+	height: 0.6em;
+	margin-left: 0.2em;
+}
+
+.mile::before {
+	content: '';
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	z-index: -1;
+	box-sizing: border-box;
+	width: 0.6em;
+	height: 0.6em;
+	border: 0.1em solid #fff;
+	border-radius: 50%;
+	transform: translate(-50%, -50%);
+	animation: fecha 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 2s both;
+}
+
+.mile::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	width: 0.22em;
+	height: 0.22em;
+	margin: auto;
+	border-radius: 50%;
+	background: var(--amarelo);
+}
+
+@keyframes desenha {
+	from {
+		clip-path: inset(0 100% 0 0);
+	}
+	to {
+		clip-path: inset(0 0 0 0);
+	}
+}
+
+@keyframes tinge {
+	from {
+		background-position: 100% 0;
+	}
+	to {
+		background-position: 0 0;
+	}
+}
+
+@keyframes fecha {
+	from {
+		width: 5em;
+		height: 5em;
+		border-color: transparent;
+	}
+	40% {
+		border-color: #fff;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bar::before,
+	.done > span,
+	.mile::before {
+		animation: none;
+	}
+}
+
+.sub {
+	max-width: 30em;
+	margin: 36px 0 0;
+	color: var(--fg2);
+}
+
+.ctas {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 16px 28px;
+	margin-top: 32px;
+}
+
+.cred {
+	margin: 32px 0 0;
+	color: var(--lilas);
+	font-size: 14px;
+}
+
+.foto {
+	position: absolute;
+	right: var(--pad);
+	bottom: 0;
+	width: auto;
+	max-width: calc(var(--wk) * 9.5);
+	height: 88%;
+	object-fit: contain;
+	object-position: bottom center;
+}
+
+@media (max-width: 899px) {
+	.hero {
+		min-height: 0;
+		padding-top: calc(72px + 48px);
+		padding-bottom: 0;
+	}
+
+	.texto {
+		max-width: none;
+		container-type: inline-size;
+	}
+
+	/* the schedule keeps its week steps; the longest row ("com resultados reais." plus the milestone)
+	   is 13.8em wide */
+	.h1 {
+		font-size: min(36px, 100cqw / 13.8);
+	}
+
+	.foto {
+		position: static;
+		display: block;
+		width: min(80%, 360px);
+		max-width: none;
+		height: auto;
+		margin: 40px 0 0 auto;
+	}
+}
+
+/* phones: smaller steps, and bars as wide as their words; the longest row is then 11.6em wide */
+@media (max-width: 599px) {
+	.h1 {
+		font-size: min(36px, 100cqw / 11.6);
+	}
+
+	.row:first-child {
+		white-space: normal;
+	}
+
+	.g2 {
+		width: 1.5em;
+	}
+
+	.g4 {
+		width: 2.3em;
+	}
+
+	.plan,
+	.prog,
+	.done {
+		width: auto;
+	}
+}

@@ -1,0 +1,447 @@
+/* Holding page at /, in the landing page's look (components/lp/lp.module.css tokens). */
+.palco {
+	display: grid;
+	grid-template-rows: auto 1fr auto;
+	min-height: 100svh;
+	padding-block: 32px 40px;
+	/* while it closes, the milestone's ring is wider than the screen on a phone */
+	overflow-x: clip;
+}
+
+.logo,
+.texto,
+.nota {
+	position: relative;
+	z-index: 1;
+}
+
+.logo {
+	width: 112px;
+	height: auto;
+}
+
+.texto {
+	align-self: center;
+	padding-block: 48px;
+}
+
+/* 1em = one schedule week, as in the landing page's headline. Three schedule rows (1.2em each) run
+   above the headline; the headline is the fourth. */
+.titulo {
+	position: relative;
+	padding-top: 3.6em;
+	font-size: var(--wk);
+}
+
+.h1 {
+	display: flex;
+	align-items: baseline;
+	margin: 0;
+	color: #fff;
+	font-size: 1em;
+	font-weight: 300;
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+	white-space: nowrap;
+}
+
+/* "Novo site" sits right-aligned before its bar, like a task name in a Gantt chart */
+.gut {
+	flex: none;
+	box-sizing: border-box;
+	width: 5em;
+	padding-right: 0.28em;
+	text-align: right;
+}
+
+/* weeks 5–13.5, filled up to the "hoje" line at week 10 */
+.barra {
+	position: relative;
+	flex: none;
+	box-sizing: border-box;
+	width: 8.5em;
+	isolation: isolate;
+}
+
+.barra > span {
+	display: block;
+	padding: 0 0.3em;
+}
+
+.barra::before {
+	content: '';
+	position: absolute;
+	inset: 0.17em 0 0.09em;
+	z-index: -1;
+	border: 0.045em solid rgba(203, 184, 247, 0.8);
+	border-radius: 0.12em;
+	/* the unfilled part is opaque, so the milestone's ring closes behind it, not over the words */
+	background: linear-gradient(90deg, var(--violeta) 5em, var(--noite) 5em);
+	animation: desenha 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 1.1s both;
+}
+
+/* the launch milestone, centred on week 14: the yellow dot stays put and the ring closes in on it */
+.marco {
+	position: relative;
+	flex: none;
+	width: 0.6em;
+	height: 0.6em;
+	margin-left: 0.2em;
+}
+
+.marco::before {
+	content: '';
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	z-index: -1;
+	box-sizing: border-box;
+	width: 0.6em;
+	height: 0.6em;
+	border: 0.1em solid #fff;
+	border-radius: 50%;
+	transform: translate(-50%, -50%);
+	animation: fecha 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 2.3s both;
+}
+
+.marco::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	width: 0.22em;
+	height: 0.22em;
+	margin: auto;
+	border-radius: 50%;
+	background: var(--amarelo);
+}
+
+/* ---------- the schedule behind the headline ---------- */
+.plano {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+}
+
+/* done tasks, one per row, each starting where the one before ends */
+.tarefa {
+	position: absolute;
+	height: 0.4em;
+	border-radius: 0.08em;
+	background: rgba(203, 184, 247, 0.3);
+	animation: desenha 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.t1 {
+	top: 0.4em;
+	left: 0;
+	width: 2em;
+	animation-delay: 0.1s;
+}
+
+.t2 {
+	top: 1.6em;
+	left: 2em;
+	width: 2em;
+	animation-delay: 0.4s;
+}
+
+.t3 {
+	top: 2.8em;
+	left: 4em;
+	width: 1em;
+	animation-delay: 0.7s;
+}
+
+/* finish-to-start arrows: out of a task's end, then down onto the next task, the last one onto the
+   headline bar's top edge (row 4 starts at 3.6em, its bar at 0.17em below that) */
+.seta {
+	position: absolute;
+	box-sizing: border-box;
+	width: 0.3em;
+	border: solid rgba(203, 184, 247, 0.6);
+	border-width: 1px 1px 0 0;
+	animation: aparece 0.3s ease-out both;
+}
+
+.seta::after {
+	content: '';
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	border-style: solid;
+	border-width: 0.12em 0.08em 0;
+	border-color: rgba(203, 184, 247, 0.6) transparent transparent;
+	transform: translateX(calc(50% + 0.5px));
+}
+
+.s1 {
+	top: 0.6em;
+	left: 2em;
+	height: 1em;
+	animation-delay: 0.45s;
+}
+
+.s2 {
+	top: 1.8em;
+	left: 4em;
+	height: 1em;
+	animation-delay: 0.75s;
+}
+
+.s3 {
+	top: 3em;
+	left: 5em;
+	height: 0.77em;
+	animation-delay: 1s;
+}
+
+/* the "today" line at week 10, down to the headline bar, where its filled part ends; dashed, like the
+   "hoje" of the landing page's timeline */
+.hoje {
+	position: absolute;
+	top: 0;
+	left: 10em;
+	width: 3em;
+	height: 3.77em;
+	background: linear-gradient(rgba(203, 184, 247, 0.75) 60%, transparent 0) 0 0 / 1.5px 10px repeat-y;
+	animation: desce 0.5s ease-out 1.8s both;
+}
+
+.hoje::after {
+	content: 'hoje';
+	position: absolute;
+	top: 0;
+	left: 8px;
+	color: var(--lilas);
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1;
+}
+
+/* ---------- text and channels ---------- */
+.sub {
+	max-width: min(30em, var(--wk) * 13);
+	margin: 40px 0 0;
+	color: var(--fg2);
+	text-wrap: pretty;
+}
+
+/* up to where the photo starts (week 14.5); with 24px gaps the four channels fit on one line from 900px */
+.contato {
+	max-width: calc(var(--wk) * 14.5);
+	margin-top: 32px;
+}
+
+.contato ul {
+	column-gap: 24px;
+}
+
+/* the two direct channels side by side; the social networks go on the line below */
+.canais {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 28px;
+	margin-bottom: 24px;
+}
+
+.email {
+	gap: 10px;
+}
+
+.email svg,
+.whats svg {
+	width: 18px;
+	height: 18px;
+}
+
+/* unavailable until Gisele sends her number: dimmed text with the "exemplo" tag, as in the prototype's footer */
+.whats {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	font-weight: 500;
+}
+
+.whats svg {
+	color: var(--lilas);
+}
+
+.nota {
+	margin: 0;
+	color: var(--fg2);
+	font-size: 14px;
+}
+
+.foto {
+	position: absolute;
+	right: var(--pad);
+	bottom: 0;
+	width: auto;
+	max-width: calc(var(--wk) * 9.5);
+	height: 82%;
+	object-fit: contain;
+	object-position: bottom center;
+}
+
+@keyframes desenha {
+	from {
+		clip-path: inset(0 100% 0 0);
+	}
+	to {
+		clip-path: inset(0 0 0 0);
+	}
+}
+
+@keyframes desce {
+	from {
+		clip-path: inset(0 0 100% 0);
+	}
+	to {
+		clip-path: inset(0 0 0 0);
+	}
+}
+
+@keyframes aparece {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes fecha {
+	from {
+		width: 5em;
+		height: 5em;
+		border-color: transparent;
+	}
+	40% {
+		border-color: #fff;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.barra::before,
+	.marco::before,
+	.tarefa,
+	.seta,
+	.hoje {
+		animation: none;
+	}
+}
+
+@media (max-width: 899px) {
+	.palco {
+		grid-template-rows: auto;
+		min-height: 0;
+		padding-bottom: 0;
+	}
+
+	.texto {
+		container-type: inline-size;
+		padding-block: 40px 32px;
+	}
+
+	/* the headline row (task name, bar and milestone) is 14.3em wide */
+	.titulo {
+		font-size: min(36px, 100cqw / 14.3);
+	}
+
+	/* the photo is below the text now, so the channels can use the whole width */
+	.contato {
+		max-width: none;
+	}
+
+	/* the photo stands on the line that opens the footer note */
+	.foto {
+		position: static;
+		display: block;
+		order: 1;
+		width: min(70%, 320px);
+		max-width: none;
+		height: auto;
+		margin: 32px 0 0 auto;
+	}
+
+	.nota {
+		order: 2;
+		padding-block: 20px 32px;
+		border-top: 1px solid var(--linha);
+	}
+}
+
+/* Phones: "Novo site" takes a line of its own and the schedule steps down between it and the bar,
+   in rows half as tall and with steps a quarter as long, so the headline can be larger. The bar row
+   (1.5em of steps, the bar and the milestone) is 10.8em wide. Rows: "Novo site" 0–1.2em, steps
+   1.2–3em, bar row from 3em (bar top at 3.17em). */
+@media (max-width: 599px) {
+	.titulo {
+		padding-top: 0;
+		font-size: min(36px, 100cqw / 10.8);
+	}
+
+	.h1 {
+		flex-wrap: wrap;
+	}
+
+	.gut {
+		flex-basis: 100%;
+		width: auto;
+		margin-bottom: 1.8em;
+		padding-right: 0;
+		text-align: left;
+	}
+
+	.barra {
+		margin-left: 1.5em;
+	}
+
+	.tarefa {
+		height: 0.24em;
+	}
+
+	.t1 {
+		top: 1.38em;
+		left: 0;
+		width: 0.6em;
+	}
+
+	.t2 {
+		top: 1.98em;
+		left: 0.6em;
+		width: 0.5em;
+	}
+
+	.t3 {
+		top: 2.58em;
+		left: 1.1em;
+		width: 0.4em;
+	}
+
+	.seta {
+		width: 0.15em;
+	}
+
+	.s1 {
+		top: 1.5em;
+		left: 0.6em;
+		height: 0.48em;
+	}
+
+	.s2 {
+		top: 2.1em;
+		left: 1.1em;
+		height: 0.48em;
+	}
+
+	.s3 {
+		top: 2.7em;
+		left: 1.5em;
+		height: 0.47em;
+	}
+
+	.hoje {
+		left: 6.5em;
+		height: 3.17em;
+	}
+}

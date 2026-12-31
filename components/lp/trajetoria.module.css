@@ -1,0 +1,397 @@
+/* Career timeline (spec 5.6, dataviz marks): violet = confirmed, lilac = years to confirm. */
+
+/* the "Quem é" portrait stands on this line */
+.secao {
+	border-top: 1px solid var(--hair);
+}
+
+.traj {
+	padding-block: clamp(56px, 6vw, 96px) clamp(72px, 8vw, 112px);
+}
+
+.titulo {
+	margin: 0;
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 1.2;
+	letter-spacing: -0.01em;
+}
+
+.sub {
+	margin: 8px 0 0;
+	color: var(--muted);
+}
+
+.grafico {
+	margin-top: 40px;
+}
+
+.legenda {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 28px;
+	margin: 0 0 32px 160px;
+	color: var(--muted);
+	font-size: 14px;
+}
+
+.legenda > span {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.kDot,
+.kBar {
+	display: inline-block;
+	height: 12px;
+	background: var(--violeta);
+}
+
+.kDot {
+	width: 12px;
+	border-radius: 50%;
+}
+
+.kBar {
+	width: 28px;
+	border-radius: 4px;
+}
+
+.kBarEx {
+	background: var(--lilas);
+}
+
+.plot {
+	display: flex;
+}
+
+.nomes {
+	flex: none;
+	width: 160px;
+}
+
+.nome {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: flex-start;
+	gap: 6px;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.3;
+}
+
+.selos {
+	display: flex;
+	gap: 6px;
+}
+
+.selos img {
+	width: 32px;
+	height: 32px;
+}
+
+.area {
+	position: relative;
+	flex: 1;
+}
+
+.gl {
+	position: absolute;
+	top: 0;
+	bottom: 28px;
+	width: 1px;
+	background: var(--hair);
+}
+
+/* today: dashed reference line, 1.5px, 6 on and 4 off */
+.hoje {
+	position: absolute;
+	top: -22px;
+	bottom: 28px;
+	z-index: 1;
+	width: 1.5px;
+	margin-left: -0.75px;
+	background: linear-gradient(var(--muted) 60%, transparent 0) 0 0 / 1.5px 10px;
+}
+
+.hoje span {
+	position: absolute;
+	top: -6px;
+	left: 6px;
+	color: var(--muted);
+	font-size: 12px;
+	font-weight: 500;
+}
+
+.faixa {
+	position: relative;
+}
+
+.hForm {
+	height: 104px;
+}
+
+.hCert {
+	height: 72px;
+}
+
+.hDoc {
+	height: 84px;
+}
+
+.hCar {
+	height: 48px;
+}
+
+.eixo {
+	position: relative;
+	height: 28px;
+}
+
+.eixo span {
+	position: absolute;
+	top: 8px;
+	transform: translateX(-50%);
+	color: var(--muted);
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+}
+
+.mk {
+	position: absolute;
+	z-index: 2;
+	cursor: default;
+}
+
+.mk:focus-visible {
+	z-index: 3;
+	outline: 2px solid var(--noite);
+	outline-offset: 3px;
+}
+
+/* milestone: 12px with a 2px ring in the background color; the ::before makes a 24px target */
+.dot {
+	top: 50%;
+	width: 12px;
+	height: 12px;
+	margin: -6px 0 0 -6px;
+	border-radius: 50%;
+	background: var(--violeta);
+	box-shadow: 0 0 0 2px var(--papel);
+}
+
+.dot::before {
+	content: '';
+	position: absolute;
+	inset: -6px;
+}
+
+.rot {
+	position: absolute;
+	left: 50%;
+	transform: translateX(-50%);
+	color: var(--noite);
+	font-size: 12px;
+	line-height: 1.2;
+	white-space: nowrap;
+	pointer-events: none;
+}
+
+.cima {
+	bottom: 20px;
+}
+
+.baixo {
+	top: 20px;
+}
+
+/* period: 18px bar, 4px corners; the fill is a gradient so it can grow from the left */
+.bar {
+	--cor: var(--violeta);
+	box-sizing: border-box;
+	height: 18px;
+	padding-left: 8px;
+	border-radius: 4px;
+	background: linear-gradient(var(--cor), var(--cor)) no-repeat 0 0 / 100% 100%;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 18px;
+	white-space: nowrap;
+}
+
+.bar {
+	container-type: inline-size;
+}
+
+.bar::before {
+	content: '';
+	position: absolute;
+	inset: -3px 0;
+}
+
+/* the name goes inside the bar only when it fits with room to spare (spec 5.6);
+   the query sees the content box, so 68px holds the longest short name plus 8px */
+@container (max-width: 67px) {
+	.barTxt {
+		visibility: hidden;
+	}
+}
+
+.barEx {
+	--cor: var(--lilas);
+	color: var(--noite);
+}
+
+/* As the chart rises, the schedule fills in by year: each mark's start is offset by --x (its left
+   position, 0 to 100), bars grow from the left, then their names and the milestone labels appear.
+   Without scroll-driven animation support, or with reduced motion, the chart is drawn from the start. */
+@supports (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) {
+		.plot {
+			view-timeline: --traj block;
+		}
+
+		.bar {
+			animation: enche linear both;
+			animation-timeline: --traj;
+			animation-range: cover calc(12% + var(--x) * 0.2%) cover calc(25% + var(--x) * 0.2%);
+		}
+
+		.barTxt {
+			animation: aparece linear both;
+			animation-timeline: --traj;
+			animation-range: cover calc(20% + var(--x) * 0.2%) cover calc(27% + var(--x) * 0.2%);
+		}
+
+		.dot {
+			animation: surge linear both;
+			animation-timeline: --traj;
+			animation-range: cover calc(12% + var(--x) * 0.2%) cover calc(18% + var(--x) * 0.2%);
+		}
+
+		.rot {
+			animation: aparece linear both;
+			animation-timeline: --traj;
+			animation-range: cover calc(16% + var(--x) * 0.2%) cover calc(23% + var(--x) * 0.2%);
+		}
+	}
+}
+
+@keyframes enche {
+	from {
+		background-size: 0% 100%;
+	}
+}
+
+@keyframes aparece {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes surge {
+	from {
+		transform: scale(0);
+	}
+}
+
+.dica {
+	position: absolute;
+	bottom: calc(100% + 10px);
+	z-index: 5;
+	padding: 8px 12px;
+	border-radius: 6px;
+	background: var(--noite);
+	color: rgba(255, 255, 255, 0.85);
+	font-size: 12px;
+	font-weight: 400;
+	line-height: 1.45;
+	text-align: left;
+	white-space: nowrap;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.12s;
+}
+
+.dica b {
+	display: block;
+	color: #fff;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.mk:hover .dica,
+.mk:focus-visible .dica {
+	opacity: 1;
+}
+
+.start {
+	left: 0;
+}
+
+.center {
+	left: 50%;
+	transform: translateX(-50%);
+}
+
+.end {
+	right: 0;
+}
+
+.detalhes {
+	margin: 24px 0 0 160px;
+	color: var(--muted);
+	font-size: 14px;
+}
+
+.detalhes summary {
+	color: var(--violeta);
+	font-weight: 500;
+	cursor: pointer;
+}
+
+/* list twin of the chart */
+.grupos {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 24px 40px;
+	margin-top: 24px;
+}
+
+.grupos h3 {
+	margin: 0 0 8px;
+	color: var(--noite);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.grupos li {
+	margin-top: 6px;
+	color: var(--muted);
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.grupos li b {
+	color: var(--noite);
+	font-weight: 600;
+}
+
+.listaCelular {
+	display: none;
+}
+
+/* the education labels collide below about 1024px, so the list replaces the chart there */
+@media (max-width: 1023px) {
+	.grafico {
+		display: none;
+	}
+
+	.listaCelular {
+		display: block;
+	}
+}
